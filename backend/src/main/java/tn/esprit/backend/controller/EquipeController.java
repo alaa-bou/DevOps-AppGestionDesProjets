@@ -2,6 +2,7 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.backend.dto.ApiResponses;
 import tn.esprit.backend.entity.Equipe;
 import tn.esprit.backend.service.IEquipeService;
 
@@ -10,19 +11,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/equipe")
 @AllArgsConstructor
-@CrossOrigin("*")
+@CrossOrigin(origins = {"http://localhost:4200", "http://127.0.0.1:4200"})
 public class EquipeController {
 
     IEquipeService equipeService;
 
     @PostMapping("/add")
-    public Equipe addEquipe(@RequestBody Equipe equipe) {
-        return equipeService.addEquipe(equipe);
+    public ApiResponses.EquipeResponse addEquipe(@RequestBody Equipe equipe) {
+        return ApiResponses.EquipeResponse.from(equipeService.addEquipe(equipe));
     }
 
     @PutMapping("/update")
-    public Equipe updateEquipe(@RequestBody Equipe equipe) {
-        return equipeService.updateEquipe(equipe);
+    public ApiResponses.EquipeResponse updateEquipe(@RequestBody Equipe equipe) {
+        return ApiResponses.EquipeResponse.from(equipeService.updateEquipe(equipe));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -31,27 +32,27 @@ public class EquipeController {
     }
 
     @GetMapping("/get/{id}")
-    public Equipe getEquipeById(@PathVariable Long id) {
-        return equipeService.getEquipeById(id);
+    public ApiResponses.EquipeResponse getEquipeById(@PathVariable Long id) {
+        return ApiResponses.EquipeResponse.from(equipeService.getEquipeById(id));
     }
 
     @GetMapping("/all")
-    public List<Equipe> getAllEquipes() {
-        return equipeService.getAllEquipes();
+    public List<ApiResponses.EquipeResponse> getAllEquipes() {
+        return equipeService.getAllEquipes().stream().map(ApiResponses.EquipeResponse::from).toList();
     }
 
     @GetMapping("/by-entreprise/{entrepriseId}")
-    public List<Equipe> getEquipesByEntreprise(@PathVariable Long entrepriseId) {
-        return equipeService.getEquipesByEntreprise(entrepriseId);
+    public List<ApiResponses.EquipeResponse> getEquipesByEntreprise(@PathVariable Long entrepriseId) {
+        return equipeService.getEquipesByEntreprise(entrepriseId).stream().map(ApiResponses.EquipeResponse::from).toList();
     }
 
     @PutMapping("/assign-entreprise/{equipeId}/{entrepriseId}")
-    public Equipe assignEquipeToEntreprise(@PathVariable Long equipeId, @PathVariable Long entrepriseId) {
-        return equipeService.assignEquipeToEntreprise(equipeId, entrepriseId);
+    public ApiResponses.EquipeResponse assignEquipeToEntreprise(@PathVariable Long equipeId, @PathVariable Long entrepriseId) {
+        return ApiResponses.EquipeResponse.from(equipeService.assignEquipeToEntreprise(equipeId, entrepriseId));
     }
 
     @PutMapping("/assign-projet/{equipeId}/{projetId}")
-    public Equipe assignEquipeToProjet(@PathVariable Long equipeId, @PathVariable Long projetId) {
-        return equipeService.assignEquipeToProjet(equipeId, projetId);
+    public ApiResponses.EquipeResponse assignEquipeToProjet(@PathVariable Long equipeId, @PathVariable Long projetId) {
+        return ApiResponses.EquipeResponse.from(equipeService.assignEquipeToProjet(equipeId, projetId));
     }
 }
