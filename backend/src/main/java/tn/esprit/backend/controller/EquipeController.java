@@ -3,6 +3,7 @@ package tn.esprit.backend.controller;
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.backend.dto.ApiResponses;
+import tn.esprit.backend.dto.ApiRequests;
 import tn.esprit.backend.entity.Equipe;
 import tn.esprit.backend.service.IEquipeService;
 
@@ -17,13 +18,13 @@ public class EquipeController {
     IEquipeService equipeService;
 
     @PostMapping("/add")
-    public ApiResponses.EquipeResponse addEquipe(@RequestBody Equipe equipe) {
-        return ApiResponses.EquipeResponse.from(equipeService.addEquipe(equipe));
+    public ApiResponses.EquipeResponse addEquipe(@RequestBody ApiRequests.EquipeRequest request) {
+        return ApiResponses.EquipeResponse.from(equipeService.addEquipe(request.toEntity()));
     }
 
     @PutMapping("/update")
-    public ApiResponses.EquipeResponse updateEquipe(@RequestBody Equipe equipe) {
-        return ApiResponses.EquipeResponse.from(equipeService.updateEquipe(equipe));
+    public ApiResponses.EquipeResponse updateEquipe(@RequestBody ApiRequests.EquipeRequest request) {
+        return ApiResponses.EquipeResponse.from(equipeService.updateEquipe(request.toEntity()));
     }
 
     @DeleteMapping("/delete/{id}")
