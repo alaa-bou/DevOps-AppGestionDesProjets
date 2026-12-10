@@ -25,7 +25,7 @@ pipeline {
             steps {
                 dir('backend') {
                     withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
-                        sh 'mvn sonar:sonar -Dsonar.projectKey=projet-prof-spring -Dsonar.host.url=http://127.0.0.1:9000 -Dsonar.token=$SONAR_TOKEN'
+                        sh 'mvn org.sonarsource.scanner.maven:sonar-maven-plugin:5.9.0.7382:sonar -Dsonar.projectKey=projet-prof-spring -Dsonar.host.url=http://127.0.0.1:9000 -Dsonar.token=$SONAR_TOKEN'
                     }
                 }
             }
