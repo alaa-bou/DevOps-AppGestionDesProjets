@@ -2,6 +2,7 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.backend.dto.ApiResponses;
 import tn.esprit.backend.entity.Entreprise;
 import tn.esprit.backend.service.IEntrepriseService;
 
@@ -10,19 +11,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/entreprise")
 @AllArgsConstructor
-@CrossOrigin("*")
+@CrossOrigin(origins = {"http://localhost:4200", "http://127.0.0.1:4200"})
 public class EntrepriseController {
 
     IEntrepriseService entrepriseService;
 
     @PostMapping("/add")
-    public Entreprise addEntreprise(@RequestBody Entreprise entreprise) {
-        return entrepriseService.addEntreprise(entreprise);
+    public ApiResponses.EntrepriseResponse addEntreprise(@RequestBody Entreprise entreprise) {
+        return ApiResponses.EntrepriseResponse.from(entrepriseService.addEntreprise(entreprise));
     }
 
     @PutMapping("/update")
-    public Entreprise updateEntreprise(@RequestBody Entreprise entreprise) {
-        return entrepriseService.updateEntreprise(entreprise);
+    public ApiResponses.EntrepriseResponse updateEntreprise(@RequestBody Entreprise entreprise) {
+        return ApiResponses.EntrepriseResponse.from(entrepriseService.updateEntreprise(entreprise));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -31,12 +32,12 @@ public class EntrepriseController {
     }
 
     @GetMapping("/get/{id}")
-    public Entreprise getEntrepriseById(@PathVariable Long id) {
-        return entrepriseService.getEntrepriseById(id);
+    public ApiResponses.EntrepriseResponse getEntrepriseById(@PathVariable Long id) {
+        return ApiResponses.EntrepriseResponse.from(entrepriseService.getEntrepriseById(id));
     }
 
     @GetMapping("/all")
-    public List<Entreprise> getAllEntreprises() {
-        return entrepriseService.getAllEntreprises();
+    public List<ApiResponses.EntrepriseResponse> getAllEntreprises() {
+        return entrepriseService.getAllEntreprises().stream().map(ApiResponses.EntrepriseResponse::from).toList();
     }
 }
