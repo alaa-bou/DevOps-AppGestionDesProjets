@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -18,6 +17,16 @@ pipeline {
             steps {
                 dir('backend') {
                     sh 'mvn clean package -DskipTests'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                dir('backend') {
+                    withCredentials([string(credentialsId: 'sonarqube-token', variable: 'SONAR_TOKEN')]) {
+                        sh 'mvn sonar:sonar -Dsonar.projectKey=projet-prof-spring -Dsonar.host.url=http://127.0.0.1:9000 -Dsonar.token=$SONAR_TOKEN'
+                    }
                 }
             }
         }
