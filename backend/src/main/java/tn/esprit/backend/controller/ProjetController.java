@@ -2,6 +2,7 @@ package tn.esprit.backend.controller;
 
 import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
+import tn.esprit.backend.dto.ApiResponses;
 import tn.esprit.backend.entity.Projet;
 import tn.esprit.backend.service.IProjetService;
 
@@ -10,19 +11,19 @@ import java.util.List;
 @RestController
 @RequestMapping("/projet")
 @AllArgsConstructor
-@CrossOrigin("*")
+@CrossOrigin(origins = {"http://localhost:4200", "http://127.0.0.1:4200"})
 public class ProjetController {
 
     IProjetService projetService;
 
     @PostMapping("/add")
-    public Projet addProjet(@RequestBody Projet projet) {
-        return projetService.addProjet(projet);
+    public ApiResponses.ProjetResponse addProjet(@RequestBody Projet projet) {
+        return ApiResponses.ProjetResponse.from(projetService.addProjet(projet));
     }
 
     @PutMapping("/update")
-    public Projet updateProjet(@RequestBody Projet projet) {
-        return projetService.updateProjet(projet);
+    public ApiResponses.ProjetResponse updateProjet(@RequestBody Projet projet) {
+        return ApiResponses.ProjetResponse.from(projetService.updateProjet(projet));
     }
 
     @DeleteMapping("/delete/{id}")
@@ -31,12 +32,12 @@ public class ProjetController {
     }
 
     @GetMapping("/get/{id}")
-    public Projet getProjetById(@PathVariable Long id) {
-        return projetService.getProjetById(id);
+    public ApiResponses.ProjetResponse getProjetById(@PathVariable Long id) {
+        return ApiResponses.ProjetResponse.from(projetService.getProjetById(id));
     }
 
     @GetMapping("/all")
-    public List<Projet> getAllProjets() {
-        return projetService.getAllProjets();
+    public List<ApiResponses.ProjetResponse> getAllProjets() {
+        return projetService.getAllProjets().stream().map(ApiResponses.ProjetResponse::from).toList();
     }
 }
